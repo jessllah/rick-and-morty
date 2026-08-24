@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рикипедия — Энциклопедия «Рик и Морти»</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700&family=Linux+Libertine:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Верхняя панель (Header Navigation) -->
+    <header class="top-header">
+        <div class="header-left">
+            <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Открыть меню">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="#home" class="logo-link">
+                <div class="portal-logo-icon">
+                    <svg viewBox="0 0 100 100" class="portal-svg">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#00ff9d" stroke-width="4" stroke-dasharray="8 4" class="portal-spin"/>
+                        <circle cx="50" cy="50" r="32" fill="#003b2b" stroke="#39ff14" stroke-width="3"/>
+                        <path d="M 50 15 Q 65 35 50 50 Q 35 65 50 85 Q 65 65 50 50 Q 35 35 50 15" fill="none" stroke="#00ff9d" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="8" fill="#39ff14"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">РИКИПЕДИЯ</span>
+                    <span class="logo-subtitle">Свободная энциклопедия Мультивселенной</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Центральный поиск -->
+        <div class="search-container">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Поиск по 137+ измерениям, персонажам и серий..." autocomplete="off">
+                <button id="clearSearchBtn" class="clear-btn" hidden>&times;</button>
+            </div>
+            <div id="searchDropdown" class="search-dropdown" hidden></div>
+        </div>
+
+        <!-- Правая панель действий -->
+        <div class="header-right">
+            <button id="audioToggleBtn" class="action-btn audio-btn" title="Переключить портальный звук">
+                <span class="btn-icon">🔊</span> <span class="btn-text">Звук</span>
+            </button>
+            <button id="randomArticleBtn" class="action-btn portal-btn" title="Случайная статья">
+                <span class="btn-icon">⚡</span> <span class="btn-text">Случайная</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Основной контейнер с сайдбаром и контентом -->
+    <div class="app-layout">
+        <!-- Левый Сайдбар (Wikipedia Nav) -->
+        <aside class="wiki-sidebar" id="wikiSidebar">
+            <div class="sidebar-brand">
+                <div class="wiki-globe">
+                    <div class="globe-inner">W</div>
+                </div>
+                <div class="wiki-brand-title">РикипедиЯ</div>
+                <div class="wiki-brand-sub">Энциклопедия C-137</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Навигация</div>
+                    <ul>
+                        <li><a href="#home" class="nav-link active" data-section="home"><span class="icon">🏠</span> Главная страница</a></li>
+                        <li><a href="#characters" class="nav-link" data-section="characters"><span class="icon">👥</span> Персонажи</a></li>
+                        <li><a href="#seasons" class="nav-link" data-section="seasons"><span class="icon">🎬</span> Сезоны и эпизоды</a></li>
+                        <li><a href="#multiverse" class="nav-link" data-section="multiverse"><span class="icon">🌌</span> Вселенная и измерения</a></li>
+                        <li><a href="#inventions" class="nav-link" data-section="inventions"><span class="icon">🧪</span> Изобретения Рика</a></li>
+                        <li><a href="#favorites" class="nav-link" data-section="favorites"><span class="icon">⭐</span> Избранные статьи (<span id="favCount">0</span>)</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Категории Рика</div>
+                    <ul>
+                        <li><a href="#characters" data-filter="rick-variants" class="subnav-link">🌀 Варианты Рика</a></li>
+                        <li><a href="#characters" data-filter="smith-family" class="subnav-link">🏡 Семья Смит</a></li>
+                        <li><a href="#inventions" data-filter="weaponry" class="subnav-link">🔫 Оружие & Гаджеты</a></li>
+                        <li><a href="#multiverse" data-filter="citadel" class="subnav-link">🏰 Цитадель Риков</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section widget-section">
+                    <div class="portal-widget">
+                        <div class="widget-title">Статус Портала C-137</div>
+                        <div class="widget-status"><span class="status-dot online"></span> Активен</div>
+                        <div class="widget-info">Заряд портальной жидкости: <strong>98.4%</strong></div>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Подложка мобильного меню -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Центральный контент -->
+        <main class="wiki-main-content" id="mainContent">
+
+            <!-- РАЗДЕЛ: ГЛАВНАЯ СТРАНИЦА -->
+            <section id="section-home" class="content-section active">
+                <div class="wiki-header-banner">
+                    <div class="banner-title-area">
+                        <h1 class="wiki-page-title">Рик и Морти (мультсериал)</h1>
+                        <div class="wiki-subtitle">Материал из Рикипедии — свободной межпространственной энциклопедии</div>
+                    </div>
+                    <div class="notice-bar">
+                        <span class="notice-badge">C-137 VERIFIED</span> 
+                        Эта статья содержит проверенные данные о приключениях ученого Рика Санчеза и его внука Морти Смита.
+                    </div>
+                </div>
+
+                <div class="wiki-article-body">
+                    <!-- Правый Вики-Инфобокс для Главной -->
+                    <aside class="infobox main-infobox">
+                        <div class="infobox-title">Рик и Морти<br><small>Rick and Morty</small></div>
+                        <div class="infobox-media">
+                            <div class="main-poster-placeholder">
+                                <svg viewBox="0 0 300 180" class="poster-svg">
+                                    <defs>
+                                        <radialGradient id="portalGrad" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#39ff14"/>
+                                            <stop offset="60%" stop-color="#00c853"/>
+                                            <stop offset="100%" stop-color="#052e16"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="#0a192f"/>
+                                    <circle cx="150" cy="90" r="70" fill="url(#portalGrad)"/>
+                                    <circle cx="150" cy="90" r="55" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="4 2"/>
+                                    <text x="150" y="85" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="22">WIKIPEDIA C-137</text>
+                                    <text x="150" y="110" text-anchor="middle" fill="#00ff9d" font-family="Fira Code, monospace" font-size="12">MULTIVERSE ENCYCLOPEDIA</text>
+                                </svg>
+                            </div>
+                            <div class="infobox-caption">Логотип и портальное измерение сериала</div>
+                        </div>
+                        <table class="infobox-data">
+                            <tr><th>Жанр</th><td>Научная фантастика, Черный юмор, Анимация</td></tr>
+                            <tr><th>Авторы</th><td>Джастин Ройланд, Дэн Хармон</td></tr>
+                            <tr><th>Композитор</th><td>Райан Элдер</td></tr>
+                            <tr><th>Страна</th><td>США 🇺🇸</td></tr>
+                            <tr><th>Язык</th><td>Английский / Русский (дубляж)</td></tr>
+                            <tr><th>Кол-во сезонов</th><td>7 сезонов (70+ эпизодов)</td></tr>
+                            <tr><th>Телеканал</th><td>Adult Swim</td></tr>
+                            <tr><th>Премьера</th><td>2 декабря 2013 года</td></tr>
+                            <tr><th>Статус</th><td>В эфире (продлён до 10 сезона)</td></tr>
+                        </table>
+                    </aside>
+
+                    <div class="article-lead">
+                        <p><strong>«Рик и Морти»</strong> (англ. <em>Rick and Morty</em>) — американский анимационный комедийный научно-фантастический сериал, созданный Джастином Ройландом и Дэном Хармоном. Премьера состоялась в декабре 2013 года в блоке Adult Swim на телеканале Cartoon Network.</p>
+                        <p>Сюжет сосредоточен на безумных приключениях гениального, но циничного и страдающего алкоголизмом учёного <strong>Рика Санчеза</strong> и его капризного, легко поддающегося влиянию внука <strong>Морти Смита</strong>, которые делят время между обычной семейной жизнью и межпространственными путешествиями по мультивселенной.</p>
+                    </div>
+
+                    <!-- Оглавление Статьи -->
+                    <div class="table-of-contents">
+                        <div class="toc-title">Содержание [<a href="#" id="toggleTocBtn">скрыть</a>]</div>
+                        <ul id="tocList">
+                            <li><a href="#concept">1 Концепция и сюжет</a></li>
+                            <li><a href="#smith-family-section">2 Семья Смитов</a></li>
+                            <li><a href="#multiverse-concept">3 Концепция Мультивселенной</a></li>
+                            <li><a href="#quick-stats">4 Статистика и популярность</a></li>
+                        </ul>
+                    </div>
+
+                    <h2 id="concept"><span class="mw-headline">Концепция и сюжет</span></h2>
+                    <p>Сериал родился из анимационного короткометражного фильма-пародии на франшизу «Назад в будущее», созданного Ройландом для фестиваля короткометражных фильмов Channel 101. Когда Adult Swim обратился к Дэну Хармону с предложением создать новый телевизионный проект, они вместе с Ройландом разработали концепцию сериала на основе персонажей Рика и Морти.</p>
+                    <p>Каждая серия сочетает в себе научную фантастику высочайшей сложности (парадоксы времени, параллельные миры, клон-технологии) с семейной драмой и фарсовым юмором.</p>
+
+                    <h2 id="smith-family-section"><span class="mw-headline">Семья Смитов</span></h2>
+                    <p>Действие сериала разворачивается вокруг семьи Смит, проживающей в пригороде Сиэтла:</p>
+                    <ul>
+                        <li><strong>Рик Санчез</strong> — дедушка Морти, величайший умом разум во Вселенной.</li>
+                        <li><strong>Морти Смит</strong> — 14-летний внук Рика, часто выполняющий роль его живого щита и компаньона.</li>
+                        <li><strong>Саммер Смит</strong> — старшая 17-летняя сестра Морти, амбициозный подросток.</li>
+                        <li><strong>Бет Смит (урожд. Санчез)</strong> — дочь Рика, кардиохирург лошадей.</li>
+                        <li><strong>Джерри Смит</strong> — неуверенный в себе муж Бет, недолюбливающий Рика.</li>
+                    </ul>
+
+                    <h2 id="multiverse-concept"><span class="mw-headline">Концепция Мультивселенной и Центральная Кривая</span></h2>
+                    <p>Основой вселенной является <strong>Центральная Конечная Кривая</strong> — изолированная часть бесконечной мультивселенной, объединяющая все измерения, в которых Рик Санчез является самым умным существом. Путешествия между мирами осуществляются с помощью фирменной зеленый Портальной пушки Рика.</p>
+
+                    <!-- Карточки популярных разделов -->
+                    <div class="quick-category-grid">
+                        <div class="category-card" onclick="window.location.hash='#characters'">
+                            <div class="cat-icon">👥</div>
+                            <h3>Персонажи</h3>
+                            <p>Подробные профили всех жителей Земли C-137, Цитадели и инопланетных рас.</p>
+                        </div>
+                        <div class="category-card" onclick="window.location.hash='#seasons'">
+                            <div class="cat-icon">🎬</div>
+                            <h3>Эпизоды</h3>
+                            <p>Полный гид по 7 сезонам сериала с сюжетом каждого эпизода.</p>
+                        </div>
+                        <div class="category-card" onclick="window.location.hash='#multiverse'">
+                            <div class="cat-icon">🌌</div>
+                            <h3>Измерения</h3>
+                            <p>Исследуйте Цитадель Риков, Измерение Кроненбергов и Анатомический парк.</p>
+                        </div>
+                        <div class="category-card" onclick="window.location.hash='#inventions'">
+                            <div class="cat-icon">🧪</div>
+                            <h3>Изобретения</h3>
+                            <p>Портальная пушка, Микроквантовый двигатель, Коробка с Мисиксами и др.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- РАЗДЕЛ: ПЕРСОНАЖИ -->
+            <section id="section-characters" class="content-section">
+                <div class="wiki-header-banner">
+                    <h1 class="wiki-page-title">Персонажи сериала «Рик и Морти»</h1>
+                    <div class="wiki-subtitle">Полный каталог живых существ, инопланетян и альтернативных версий</div>
+                </div>
+
+                <!-- Панель фильтров персонажей -->
+                <div class="filter-bar">
+                    <span class="filter-label">Фильтр:</span>
+                    <button class="filter-chip active" data-char-filter="all">Все персонажи</button>
+                    <button class="filter-chip" data-char-filter="smith">Семья Смит</button>
+                    <button class="filter-chip" data-char-filter="rick-morty">Рики и Морти</button>
+                    <button class="filter-chip" data-char-filter="aliens">Инопланетяне & Создания</button>
+                    <button class="filter-chip" data-char-filter="villains">Антагонисты</button>
+                </div>
+
+                <!-- Сетка карточек персонажей -->
+                <div id="charactersGrid" class="cards-grid">
+                    <!-- Заполняется динамически из JS -->
+                </div>
+            </section>
+
+            <!-- РАЗДЕЛ: СЕЗОНЫ И ЭПИЗОДЫ -->
+            <section id="section-seasons" class="content-section">
+                <div class="wiki-header-banner">
+                    <h1 class="wiki-page-title">Список эпизодов мультсериала «Рик и Морти»</h1>
+                    <div class="wiki-subtitle">Полный путеводитель по 7 сезонам межпространственных приключений</div>
+                </div>
+
+                <!-- Переключатель сезонов -->
+                <div class="seasons-tabs" id="seasonsTabs">
+                    <button class="season-tab active" data-season="1">1 Сезон</button>
+                    <button class="season-tab" data-season="2">2 Сезон</button>
+                    <button class="season-tab" data-season="3">3 Сезон</button>
+                    <button class="season-tab" data-season="4">4 Сезон</button>
+                    <button class="season-tab" data-season="5">5 Сезон</button>
+                    <button class="season-tab" data-season="6">6 Сезон</button>
+                    <button class="season-tab" data-season="7">7 Сезон</button>
+                </div>
+
+                <!-- Содержимое выбранного сезона -->
+                <div id="episodesListContainer" class="episodes-container">
+                    <!-- Заполняется динамически из JS -->
+                </div>
+            </section>
+
+            <!-- РАЗДЕЛ: ВСЕЛЕННАЯ И ИЗМЕРЕНИЯ -->
+            <section id="section-multiverse" class="content-section">
+                <div class="wiki-header-banner">
+                    <h1 class="wiki-page-title">Вселенная и Измерения</h1>
+                    <div class="wiki-subtitle">Карта Мультивселенной, Цитадели и параллельных миров</div>
+                </div>
+
+                <div id="multiverseGrid" class="cards-grid">
+                    <!-- Заполняется динамически из JS -->
+                </div>
+            </section>
+
+            <!-- РАЗДЕЛ: ИЗОБРЕТЕНИЯ РИКА -->
+            <section id="section-inventions" class="content-section">
+                <div class="wiki-header-banner">
+                    <h1 class="wiki-page-title">Изобретения Рика Санчеза</h1>
+                    <div class="wiki-subtitle">Реестр научного оборудования, оружия и гаджетов гения C-137</div>
+                </div>
+
+                <div id="inventionsGrid" class="cards-grid">
+                    <!-- Заполняется динамически из JS -->
+                </div>
+            </section>
+
+            <!-- РАЗДЕЛ: ИЗБРАННОЕ -->
+            <section id="section-favorites" class="content-section">
+                <div class="wiki-header-banner">
+                    <h1 class="wiki-page-title">Избранные статьи</h1>
+                    <div class="wiki-subtitle">Ваши сохраненные материалы из Рикипедии</div>
+                </div>
+
+                <div id="favoritesGrid" class="cards-grid">
+                    <!-- Заполняется динамически из JS -->
+                </div>
+                <div id="noFavoritesNotice" class="empty-notice" hidden>
+                    <div class="notice-icon">⭐</div>
+                    <h3>У вас пока нет сохраненных статей</h3>
+                    <p>Нажимайте на значок звездочки в любой карточке персонажа, эпизода или изобретения, чтобы добавить его сюда.</p>
+                </div>
+            </section>
+
+            <!-- РАЗДЕЛ: РЕЗУЛЬТАТЫ ПОИСКА -->
+            <section id="section-searchResults" class="content-section">
+                <div class="wiki-header-banner">
+                    <h1 class="wiki-page-title">Результаты поиска: <span id="searchQueryTitle">""</span></h1>
+                    <div class="wiki-subtitle">Найдено совпадений: <span id="searchResultsCount">0</span></div>
+                </div>
+
+                <div id="searchResultsGrid" class="cards-grid">
+                    <!-- Заполняется динамически из JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Модальное окно просмотра полноценной статьи (Wikipedia Article Modal) -->
+    <dialog id="articleModal" class="article-modal">
+        <div class="modal-content-wrapper">
+            <button id="closeModalBtn" class="modal-close-btn" aria-label="Закрыть">&times;</button>
+            <div id="modalArticleBody" class="modal-article-body">
+                <!-- Вставляется через JS -->
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Подвал сайта -->
+    <footer class="wiki-footer">
+        <div class="footer-content">
+            <div class="footer-logo">РИКИПЕДИЯ C-137</div>
+            <p>Текст доступен по лицензии Interdimensional Creative Commons. Все названия и персонажи являются интеллектуальной собственностью их правообладателей. На данном сайте используются стилизованные векторные иллюстрации-заглушки.</p>
+            <div class="footer-links">
+                <a href="#home">Главная</a> • 
+                <a href="#characters">Персонажи</a> • 
+                <a href="#seasons">Сезоны</a> • 
+                <a href="#multiverse">Измерения</a> • 
+                <a href="#inventions">Изобретения</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

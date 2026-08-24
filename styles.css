@@ -1,0 +1,1148 @@
+/* ==========================================================================
+   РИКИПЕДИЯ — WIKIPEDIA RICK AND MORTY STYLES
+   ========================================================================== */
+
+:root {
+    /* Цветовая палитра: Wikipedia Minimal + Portal Neon */
+    --wiki-bg: #f8f9fa;
+    --wiki-card-bg: #ffffff;
+    --wiki-border: #a2a9b1;
+    --wiki-border-light: #eaecf0;
+    --wiki-text-main: #202122;
+    --wiki-text-muted: #54595d;
+    --wiki-link: #36c;
+    --wiki-link-hover: #0b0080;
+    
+    /* Portal Sci-Fi Accents */
+    --portal-green: #00ff9d;
+    --portal-bright: #39ff14;
+    --portal-dark: #004d25;
+    --portal-glow: rgba(0, 255, 157, 0.4);
+    --sci-blue: #00b0ff;
+    --sci-dark-blue: #0f172a;
+    
+    /* Размеры */
+    --sidebar-width: 250px;
+    --header-height: 60px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow-portal: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+
+/* Base resets & typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--wiki-bg);
+    color: var(--wiki-text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--wiki-link);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--wiki-link-hover);
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   ВЕРХНЯЯ ПАНЕЛЬ (Header)
+   -------------------------------------------------------------------------- */
+.top-header {
+    height: var(--header-height);
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--wiki-border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+}
+.mobile-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--wiki-text-main);
+    transition: 0.2s;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.portal-logo-icon {
+    width: 38px;
+    height: 38px;
+    position: relative;
+}
+
+.portal-spin {
+    transform-origin: center;
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-family: 'Linux Libertine', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    color: #111827;
+    background: linear-gradient(135deg, #0f172a 0%, #004d25 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-subtitle {
+    font-size: 0.65rem;
+    color: var(--wiki-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Поиск */
+.search-container {
+    flex: 1;
+    max-width: 480px;
+    margin: 0 20px;
+    position: relative;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 6px 14px;
+    transition: all 0.2s ease;
+}
+
+.search-wrapper:focus-within {
+    background: #ffffff;
+    border-color: var(--portal-green);
+    box-shadow: 0 0 0 3px rgba(0, 255, 157, 0.2);
+}
+
+.search-icon {
+    font-size: 0.9rem;
+    margin-right: 8px;
+    opacity: 0.6;
+}
+
+#searchInput {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 0.9rem;
+    color: var(--wiki-text-main);
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+/* Выпадающий список поиска */
+.search-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 6px;
+    background: #ffffff;
+    border: 1px solid var(--wiki-border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    max-height: 380px;
+    overflow-y: auto;
+    z-index: 1050;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+}
+.search-item:last-child {
+    border-bottom: none;
+}
+.search-item:hover {
+    background-color: #f0fdf4;
+}
+
+.search-item-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: #e2e8f0;
+    color: #475569;
+    margin-right: 10px;
+    text-transform: uppercase;
+}
+
+.search-item-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--wiki-text-main);
+}
+
+.search-item-desc {
+    font-size: 0.8rem;
+    color: var(--wiki-text-muted);
+    margin-left: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.action-btn:hover {
+    border-color: var(--portal-green);
+    background-color: #f0fdf4;
+}
+
+.portal-btn {
+    background: linear-gradient(135deg, #052e16 0%, #064e3b 100%);
+    color: #ffffff;
+    border: none;
+}
+.portal-btn:hover {
+    box-shadow: 0 0 10px var(--portal-bright);
+}
+
+/* --------------------------------------------------------------------------
+   LAYOUT: САЙДБАР И ОСНОВНОЙ КОНТЕНТ
+   -------------------------------------------------------------------------- */
+.app-layout {
+    display: flex;
+    flex: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Сайдбар */
+.wiki-sidebar {
+    width: var(--sidebar-width);
+    background-color: #ffffff;
+    border-right: 1px solid var(--wiki-border-light);
+    padding: 20px 14px;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--wiki-border-light);
+}
+
+.wiki-globe {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--portal-green) 0%, #064e3b 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-family: 'Linux Libertine', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0, 255, 157, 0.4);
+}
+
+.wiki-brand-title {
+    font-family: 'Linux Libertine', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.wiki-brand-sub {
+    font-size: 0.7rem;
+    color: var(--wiki-text-muted);
+}
+
+.nav-section {
+    margin-bottom: 20px;
+}
+
+.nav-section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--wiki-text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    padding-left: 8px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 4px;
+}
+
+.nav-section ul {
+    list-style: none;
+}
+
+.nav-section li {
+    margin-bottom: 2px;
+}
+
+.nav-link, .subnav-link {
+    display: flex;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    color: #334155;
+    font-size: 0.9rem;
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav-link .icon {
+    margin-right: 8px;
+}
+
+.nav-link:hover, .subnav-link:hover {
+    background-color: #f1f5f9;
+    color: var(--wiki-link);
+    text-decoration: none;
+}
+
+.nav-link.active {
+    background-color: #ecfdf5;
+    color: #047857;
+    font-weight: 600;
+    border-left: 3px solid var(--portal-green);
+}
+
+/* Портальный виджет в сайдбаре */
+.portal-widget {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    border: 1px solid #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.widget-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--portal-green);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.widget-status {
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--portal-bright);
+    box-shadow: 0 0 6px var(--portal-bright);
+}
+
+.widget-info {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   ОСНОВНОЙ КОНТЕНТ (Main Section)
+   -------------------------------------------------------------------------- */
+.wiki-main-content {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 30px 40px;
+    min-width: 0;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wiki-header-banner {
+    border-bottom: 1px solid var(--wiki-border);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+}
+
+.wiki-page-title {
+    font-family: 'Linux Libertine', Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: #111827;
+    line-height: 1.2;
+}
+
+.wiki-subtitle {
+    font-size: 0.85rem;
+    color: var(--wiki-text-muted);
+    margin-top: 4px;
+}
+
+.notice-bar {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #f0fdf4;
+    border-left: 4px solid var(--portal-green);
+    font-size: 0.85rem;
+    color: #166534;
+    border-radius: 0 4px 4px 0;
+}
+
+.notice-badge {
+    background-color: #15803d;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   ВИКИ ИНФОБОКС (Infobox Widget)
+   -------------------------------------------------------------------------- */
+.infobox {
+    float: right;
+    clear: right;
+    margin: 0 0 18px 20px;
+    width: 300px;
+    background-color: #f8fafc;
+    border: 1px solid var(--wiki-border);
+    padding: 5px;
+    font-size: 0.85rem;
+    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-sm);
+}
+
+.infobox-title {
+    background: linear-gradient(135deg, #0f172a 0%, #004d25 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 8px 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 2px 2px 0 0;
+}
+.infobox-title small {
+    font-weight: normal;
+    font-style: italic;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.infobox-media {
+    text-align: center;
+    margin: 8px 0;
+    background-color: #ffffff;
+    border: 1px solid var(--wiki-border-light);
+    padding: 6px;
+}
+
+.main-poster-placeholder {
+    width: 100%;
+    height: 160px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.infobox-caption {
+    font-size: 0.75rem;
+    color: var(--wiki-text-muted);
+    margin-top: 4px;
+}
+
+.infobox-data {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+}
+
+.infobox-data tr {
+    border-top: 1px solid #e2e8f0;
+}
+
+.infobox-data th {
+    text-align: left;
+    padding: 6px 8px;
+    background-color: #f1f5f9;
+    font-weight: 600;
+    width: 40%;
+    vertical-align: top;
+    color: #334155;
+}
+
+.infobox-data td {
+    padding: 6px 8px;
+    vertical-align: top;
+}
+
+/* Оглавление статьи */
+.table-of-contents {
+    background-color: #f8fafc;
+    border: 1px solid var(--wiki-border);
+    display: inline-block;
+    padding: 10px 16px;
+    margin: 16px 0;
+    border-radius: var(--radius-sm);
+    min-width: 240px;
+}
+
+.toc-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.table-of-contents ul {
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.table-of-contents li {
+    margin-top: 4px;
+}
+
+.table-of-contents a {
+    color: var(--wiki-link);
+}
+
+.article-lead {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.wiki-article-body h2 {
+    font-family: 'Linux Libertine', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: normal;
+    border-bottom: 1px solid var(--wiki-border);
+    margin: 24px 0 12px;
+    padding-bottom: 4px;
+    color: #1e293b;
+}
+
+.wiki-article-body p {
+    margin-bottom: 14px;
+}
+
+/* Раздел быстрых категорий на главной */
+.quick-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.category-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 255, 157, 0.15);
+    border-color: var(--portal-green);
+}
+
+.cat-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.category-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+}
+
+.category-card p {
+    font-size: 0.85rem;
+    color: var(--wiki-text-muted);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   ФИЛЬТРЫ И КАРТОЧКИ (Grid Cards System)
+   -------------------------------------------------------------------------- */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+}
+
+.filter-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.filter-chip {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #334155;
+}
+
+.filter-chip:hover {
+    background-color: #e2e8f0;
+}
+
+.filter-chip.active {
+    background-color: #052e16;
+    color: #ffffff;
+    border-color: var(--portal-green);
+    box-shadow: 0 0 8px rgba(0, 255, 157, 0.4);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--portal-green);
+}
+
+.card-avatar-wrapper {
+    height: 220px;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.card:hover .card-avatar-img {
+    transform: scale(1.08);
+    filter: brightness(1.08);
+}
+
+.card-avatar-svg {
+    width: 110px;
+    height: 110px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-avatar-svg {
+    transform: scale(1.08);
+}
+
+.infobox-img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--wiki-border-light);
+}
+
+.fav-star-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 10;
+}
+
+.fav-star-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+.fav-star-btn.is-fav {
+    color: #f59e0b;
+}
+
+.card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.card-subtitle {
+    font-size: 0.75rem;
+    color: var(--portal-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.75rem;
+}
+
+.tag-badge {
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.read-btn {
+    color: var(--wiki-link);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   РАЗДЕЛ СЕЗОНОВ И ЭПИЗОДОВ
+   -------------------------------------------------------------------------- */
+.seasons-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 2px;
+}
+
+.season-tab {
+    background: none;
+    border: none;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.season-tab:hover {
+    color: #0f172a;
+}
+
+.season-tab.active {
+    color: #047857;
+    border-bottom-color: var(--portal-green);
+}
+
+.episodes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.episode-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    gap: 18px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.episode-card:hover {
+    border-color: var(--portal-green);
+    box-shadow: var(--shadow-md);
+}
+
+.ep-num-badge {
+    width: 65px;
+    height: 65px;
+    background: #0f172a;
+    color: var(--portal-bright);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-weight: bold;
+    flex-shrink: 0;
+    border: 1px solid #1e293b;
+}
+
+.ep-num-badge .ep-code {
+    font-size: 0.9rem;
+}
+.ep-num-badge .ep-rating {
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.episode-details {
+    flex: 1;
+}
+
+.episode-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+.episode-original-title {
+    font-size: 0.8rem;
+    color: var(--wiki-text-muted);
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.episode-plot {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.episode-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   МОДАЛЬНОЕ ОКНО ДЕТАЛЬНОЙ СТАТЬИ (Article Dialog Modal)
+   -------------------------------------------------------------------------- */
+.article-modal {
+    margin: auto;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    padding: 0;
+    max-width: 860px;
+    width: 90vw;
+    max-height: 90vh;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+.article-modal::backdrop {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content-wrapper {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: #f1f5f9;
+    border: none;
+    font-size: 1.5rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.modal-close-btn:hover {
+    background: #e2e8f0;
+}
+
+.modal-article-body {
+    padding: 30px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-article-body .infobox {
+    margin-top: 0;
+}
+
+/* Empty Notice */
+.empty-notice {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: var(--radius-md);
+    margin-top: 20px;
+}
+
+.notice-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   ПОДВАЛ (Footer)
+   -------------------------------------------------------------------------- */
+.wiki-footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 30px 20px;
+    border-top: 1px solid #1e293b;
+    margin-top: auto;
+    font-size: 0.85rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: 'Linux Libertine', Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--portal-green);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    margin-top: 14px;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    margin: 0 4px;
+}
+.footer-links a:hover {
+    color: var(--portal-green);
+}
+
+/* --------------------------------------------------------------------------
+   АДАПТИВНОСТЬ (Responsive Media Queries)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .wiki-main-content {
+        padding: 20px;
+    }
+    
+    .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 20px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .wiki-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 2000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        box-shadow: var(--shadow-md);
+        overflow-y: auto;
+    }
+
+    .wiki-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1999;
+    }
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .search-container {
+        margin: 0 10px;
+    }
+
+    .action-btn .btn-text {
+        display: none;
+    }
+
+    .episode-card {
+        flex-direction: column;
+    }
+
+    .ep-num-badge {
+        width: 100%;
+        height: 40px;
+        flex-direction: row;
+        gap: 10px;
+    }
+}
